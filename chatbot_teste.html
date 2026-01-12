@@ -1,0 +1,151 @@
+
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatBot Matemático</title>
+  <style>
+   .header .logo {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 180px; /* ajusta o tamanho da imagem */
+            height: auto;
+        }
+    body {
+      background: #121212;
+      color: #fff;
+      font-family: bodoni, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 400px;
+      height: 500px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #1e1e1e;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    .user {
+      background: #0078ff;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #333;
+      align-self: flex-start;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #333;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #222;
+      color: #fff;
+    }
+
+    button {
+      background: #0078ff;
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    button:hover {																		
+      background: #005fcc;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="messages" id="messages">
+      <div class="message bot">Olá! Sou o bot da matemática 🤖. Pergunta-me algo tipo "quanto é 5 + 3"!</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Escreve a equação...">
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const messages = document.getElementById("messages");
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      // Mostra a mensagem do utilizador
+      const userMsg = document.createElement("div");
+      userMsg.classList.add("message", "user");
+      userMsg.textContent = userText;
+      messages.appendChild(userMsg);
+
+      // Resposta do bot
+      const botMsg = document.createElement("div");
+      botMsg.classList.add("message", "bot");
+      botMsg.textContent = getBotResponse(userText);
+      messages.appendChild(botMsg);
+
+      input.value = "";
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function getBotResponse(text) {
+      try {
+        // Extrai números e operador
+        const match = text.match(/(\d+)\s*([\+\-\*\/x:])\s*(\d+)/);
+        if (!match) return "Não percebi 😅. ";
+
+        let num1 = parseFloat(match[1]);
+        let op = match[2];
+        let num2 = parseFloat(match[3]);
+        let result;
+
+        switch (op) {
+          case '+': result = num1 + num2; break;
+		  case 'mais': result = num1 + num2; break;
+          case '-': result = num1 - num2; break;
+          case '*':
+          case 'x': result = num1 * num2; break;
+          case '/':
+          case ':': result = num1 / num2; break;
+          default: return "Operador desconhecido, bro 😵";
+        }
+
+        return `O resultado é ${result}`;
+      } catch (err) {
+        return "Algo correu mal, bro 😬";
+      }
+    }
+  </script>
+</body>
+</html>
